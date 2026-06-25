@@ -9,4 +9,4 @@ import com.Finanzas.model.Tipo;
 @Repository
 public interface PresupuestoCategoriaRepository extends JpaRepository<PresupuestoCategoria, Integer>{
 
-}
+} 
