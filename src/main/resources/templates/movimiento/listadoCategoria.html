@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layoutBase(~{::contenido})}">
+
+<div th:fragment="contenido">
+
+    <div class="container pt-4">
+
+        <div class="card shadow border-0 mt-5">
+
+            <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center py-3">
+                <h4 class="mb-0">
+                    <i class="fa-solid fa-layer-group"></i> Categorías
+                </h4>
+
+                <a href="/categoria/nuevo" class="btn btn-primary fw-bold shadow-sm">
+                    <i class="fa-solid fa-plus me-1"></i> Nueva Categoría
+                </a>
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover align-middle text-center">
+
+                        <thead class="text-white" style="background-color: #0d6efd;">
+                            <tr>
+                                <th>ID</th>
+                                <th>Descripción</th>
+                                <th>Tipo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr th:each="c : ${lstCategorias}">
+                                <td th:text="${c.idCategoria}"></td>
+
+                                <td th:text="${c.descripcion}"></td>
+
+                                <td>
+                                    <span th:if="${c.tipo == 'INGRESO'}"
+                                          class="badge bg-success">
+                                        INGRESO
+                                    </span>
+
+                                    <span th:if="${c.tipo == 'GASTO'}"
+                                          class="badge bg-danger">
+                                        GASTO
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <a class="btn btn-outline-primary btn-sm"
+                                       th:href="@{/categoria/edicion/{id}(id=${c.idCategoria})}">
+                                        <i class="fa-solid fa-pen-to-square"></i> Editar
+                                    </a>
+                                </td>
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(lstCategorias)}">
+                                <td colspan="4" class="text-muted py-4">
+                                    No hay categorías registradas.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+        
+    </div>
+
+</div>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layoutBase(~{::contenido})}">
+
+<div th:fragment="contenido">
+
+    <div class="dashboard-fondo p-5 rounded">
+
+        <h2 class="text-white mb-4">Panel de Control</h2>
+
+        <div class="row g-4">
+
+           
+
+    <th:block th:utext="${alert}"></th:block>
+    <th:block th:utext="${toast}"></th:block>
+
+</div>
+</html>
